@@ -8,6 +8,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const localidades = await prisma.localidad.findMany({
     select: {
       slug: true,
+      _count: {
+        select: { farmacias: true },
+      },
     },
   });
 
@@ -18,6 +21,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: 'daily' as const, // Cambia diariamente porque los turnos rotan
     priority: 0.8,
   }));
+
+  const rutasDirectorios = localidades
+    .filter((l) => l._count.farmacias > 0)
+    .map((l) => ({
+      url: `${URL_BASE}/${l.slug}/farmacias`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    }));
 
   // 3. Retornar la página principal + las subpáginas dinámicas
   return [
@@ -34,5 +46,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.3, 
     },
     ...rutasLocalidades,
+    ...rutasDirectorios,
   ];
 }

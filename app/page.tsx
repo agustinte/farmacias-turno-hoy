@@ -13,12 +13,21 @@ export const metadata = {
 export default async function Home() {
   const localidades = await prisma.localidad.findMany({
     orderBy: { nombre: 'asc' },
+    select: {
+      id: true,
+      nombre: true,
+      slug: true,
+      _count: {
+        select: { farmacias: true },
+      },
+    },
   });
 
   const serializedLocalidades = localidades.map((l) => ({
     id: String(l.id),
     nombre: l.nombre,
     slug: l.slug,
+    hasPharmacies: l._count.farmacias > 0,
   }));
 
   return (

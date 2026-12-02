@@ -1,6 +1,7 @@
 //import { PrismaClient } from '@prisma/client';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 import FarmaciaInfo from './FarmaciaInfo';
 import FarmaciaDeTurnoCard from './FarmaciaDeTurnoCard';
 import FarmaciasGoogleMap from './FarmaciasGoogleMap';
@@ -222,6 +223,12 @@ export default async function LocalidadPage({ params }: Props) {
             <p className="text-sm text-slate-500 font-medium">
               Actualizado el {ahora.toLocaleDateString('es-AR')}
             </p>
+            <Link
+              href={`/${localidad}/farmacias`}
+              className="mt-2 inline-block text-sm font-semibold text-green-700 underline underline-offset-2 hover:text-green-900"
+            >
+              Ver todas las farmacias de {nombreLocalidad}
+            </Link>
           </div>
           {/* <div className="sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2">
             <ShareButton

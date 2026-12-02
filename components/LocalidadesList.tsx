@@ -6,7 +6,8 @@ import { useMemo, useState } from 'react';
 type Localidad = {
   id: string;
   nombre: string;
-  slug?: string | null;
+  slug: string;
+  hasPharmacies: boolean;
 };
 
 export default function LocalidadesList({ localidades }: { localidades: Localidad[] }) {
@@ -25,7 +26,7 @@ export default function LocalidadesList({ localidades }: { localidades: Localida
             <h2 className="text-2xl font-bold text-[#0F2343]">Seleccioná tu localidad</h2>
 
             <p className="text-sm text-gray-500 mt-1">
-              Accedé al listado actualizado de farmacias disponibles.
+              Consultá los turnos o el directorio de farmacias disponibles.
             </p>
           </div>
 
@@ -60,21 +61,28 @@ export default function LocalidadesList({ localidades }: { localidades: Localida
       <div className="p-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {filtered.map((loc) => (
-            <Link
+            <div
               key={loc.id}
-              href={`/${loc.slug}/farmacias-de-turno`}
-              className="group rounded-2xl border border-gray-200 bg-white p-5 hover:border-green-300 hover:bg-green-50 hover:shadow-md transition-all"
+              className="rounded-2xl border border-gray-200 bg-white p-5 transition-all hover:border-green-300 hover:bg-green-50 hover:shadow-md"
             >
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <h3 className="font-bold text-[#0F2343] text-lg group-hover:text-green-700">{loc.nombre}</h3>
-
-                  <p className="text-sm text-gray-500 mt-1">Ver farmacias de turno</p>
-                </div>
-
-                <div className="text-green-600 font-semibold text-sm whitespace-nowrap">Ver →</div>
+              <h3 className="font-bold text-[#0F2343] text-lg">{loc.nombre}</h3>
+              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
+                <Link
+                  href={`/${loc.slug}/farmacias-de-turno`}
+                  className="text-green-700 underline underline-offset-2 hover:text-green-900"
+                >
+                  Farmacias de turno
+                </Link>
+                {loc.hasPharmacies && (
+                  <Link
+                    href={`/${loc.slug}/farmacias`}
+                    className="text-slate-600 underline underline-offset-2 hover:text-slate-900"
+                  >
+                    Todas las farmacias
+                  </Link>
+                )}
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       </div>
