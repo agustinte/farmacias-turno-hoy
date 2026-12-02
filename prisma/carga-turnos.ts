@@ -175,7 +175,7 @@ PROMPT: Generar listado para turnos
 San Antonio de Areco
 ------------------------------------------
 Obtener lista de tunos corriendo el siguiente script
-C:\_data\sfdt\farmacias-turno\automate>node getDataOsam.js 8 2026-11-01 31
+C:\_data\sfdt\farmacias-turno\automate>node getDataOsam.js 8 2026-12-01 31
 
 Generar listado similar al siguiente con las fechas y farmacias de la imagen (año y mes actual). 
 const CALENDARIO_RAW = [
@@ -216,11 +216,12 @@ Farmacia La Popular
 Farmacia Musante
 Farmacia Petruzzelli
 Farmacia Silvano
+Farmacia La Botica
 
 ------------------------------------------
 Pergamino
 ------------------------------------------
-C:\_data\sfdt\farmacias-turno\automate>node getDataOsam.js 1 2026-11-01 31
+C:\_data\sfdt\farmacias-turno\automate>node getDataOsam.js 1 2026-12-01 31
 
 ------------------------------------------
 San Andrés de Giles
@@ -295,27 +296,27 @@ Tiseyra
 ------------------------------------------
 Capitan Sarmiento
 ------------------------------------------
-C:\_data\sfdt\farmacias-turno\automate>node getDataOsam.js 11 2026-10-01 31
+C:\_data\sfdt\farmacias-turno\automate>node getDataOsam.js 11 2026-12-01 31
 
 ------------------------------------------
 Arrecifes
 ------------------------------------------
-C:\_data\sfdt\farmacias-turno\automate>node getDataOsam.js 10 2026-11-01 31
+C:\_data\sfdt\farmacias-turno\automate>node getDataOsam.js 10 2026-12-01 31
 
 ------------------------------------------
 Carmen de Areco
 ------------------------------------------
-C:\_data\sfdt\farmacias-turno\automate>node getDataOsam.js 32 2026-11-01 31
+C:\_data\sfdt\farmacias-turno\automate>node getDataOsam.js 32 2026-12-01 31
 
 ------------------------------------------
 Junin
 ------------------------------------------
-C:\_data\sfdt\farmacias-turno\automate>node getDataOsam.js 9 2026-11-01 31
+C:\_data\sfdt\farmacias-turno\automate>node getDataOsam.js 9 2026-12-01 31
 
 ------------------------------------------
 Ramallo
 ------------------------------------------
-C:\_data\sfdt\farmacias-turno\automate>node getDataOsam.js 33 2026-10-01 31
+C:\_data\sfdt\farmacias-turno\automate>node getDataOsam.js 33 2026-12-01 31
 
 Generar listado similar al siguiente con las fechas y farmacias de la imagen (año y mes actual). 
 const CALENDARIO_RAW = [
@@ -326,12 +327,12 @@ const CALENDARIO_RAW = [
 ------------------------------------------
 Rojas
 ------------------------------------------
-C:\_data\sfdt\farmacias-turno\automate>node getDataOsam.js 13 2026-10-01 31
+C:\_data\sfdt\farmacias-turno\automate>node getDataOsam.js 13 2026-12-01 31
 
 ------------------------------------------
 Salto
 ------------------------------------------
-C:\_data\sfdt\farmacias-turno\automate>node getDataOsam.js 74 2026-11-01 31
+C:\_data\sfdt\farmacias-turno\automate>node getDataOsam.js 74 2026-12-01 31
 
 ------------------------------------------
 Mar del Plata

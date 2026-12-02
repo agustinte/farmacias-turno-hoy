@@ -5,42 +5,178 @@ const prisma = new PrismaClient();
 // ==========================================
 // CONFIGURACIÓN: MODIFICÁ ESTOS DATOS PARA OTRA LOCALIDAD
 // ==========================================
- const NOMBRE_LOCALIDAD = 'San Antonio de Areco';
-//const NOMBRE_LOCALIDAD = 'San Andres de Giles'; 
+ 
+// const NOMBRE_LOCALIDAD = 'San Andres de Giles'; 
+
+
+const NOMBRE_LOCALIDAD = 'San Isidro';  
 // const NOMBRE_LOCALIDAD = 'Lanus';  
 
-
 const CALENDARIO_RAW = [
-  { fecha: '2026-11-01', claveFarmacia: 'Del Pueblo' },
-  { fecha: '2026-11-02', claveFarmacia: 'Fattore' },
-  { fecha: '2026-11-03', claveFarmacia: 'Bótica Bauer' },
-  { fecha: '2026-11-04', claveFarmacia: 'Risolino' },
-  { fecha: '2026-11-05', claveFarmacia: 'Torra' },
-  { fecha: '2026-11-06', claveFarmacia: 'Berola' },
-  { fecha: '2026-11-07', claveFarmacia: 'Bobbett' },
-  { fecha: '2026-11-08', claveFarmacia: 'Rodríguez Scheys' },
-  { fecha: '2026-11-09', claveFarmacia: 'Del Pueblo' },
-  { fecha: '2026-11-10', claveFarmacia: 'Fattore' },
-  { fecha: '2026-11-11', claveFarmacia: 'Bótica Bauer' },
-  { fecha: '2026-11-12', claveFarmacia: 'Risolino' },
-  { fecha: '2026-11-13', claveFarmacia: 'Torra' },
-  { fecha: '2026-11-14', claveFarmacia: 'Berola' },
-  { fecha: '2026-11-15', claveFarmacia: 'Fattore' },
-  { fecha: '2026-11-16', claveFarmacia: 'Bótica Bauer' },
-  { fecha: '2026-11-17', claveFarmacia: 'Risolino' },
-  { fecha: '2026-11-18', claveFarmacia: 'Torra' },
-  { fecha: '2026-11-19', claveFarmacia: 'Berola' },
-  { fecha: '2026-11-20', claveFarmacia: 'Bobbett' },
-  { fecha: '2026-11-21', claveFarmacia: 'Rodríguez Scheys' },
-  { fecha: '2026-11-22', claveFarmacia: 'Del Pueblo' },
-  { fecha: '2026-11-23', claveFarmacia: 'Fattore' },
-  { fecha: '2026-11-24', claveFarmacia: 'Bótica Bauer' },
-  { fecha: '2026-11-25', claveFarmacia: 'Risolino' },
-  { fecha: '2026-11-26', claveFarmacia: 'Torra' },
-  { fecha: '2026-11-27', claveFarmacia: 'Torra' },
-  { fecha: '2026-11-28', claveFarmacia: 'Berola' },
-  { fecha: '2026-11-29', claveFarmacia: 'Bobbett' },
-  { fecha: '2026-11-30', claveFarmacia: 'Rodríguez Scheys' },
+  // Semana 1
+  { fecha: '2026-12-01', claveFarmacia: 'Agnes' },
+  { fecha: '2026-12-01', claveFarmacia: 'Aguirre' },
+  { fecha: '2026-12-01', claveFarmacia: 'Del Angel' },
+  { fecha: '2026-12-01', claveFarmacia: 'Molino' },
+  { fecha: '2026-12-01', claveFarmacia: 'Rosendi' },
+
+  { fecha: '2026-12-02', claveFarmacia: 'Ader' },
+  { fecha: '2026-12-02', claveFarmacia: 'Irie' },
+  { fecha: '2026-12-02', claveFarmacia: 'Sznirer' },
+  { fecha: '2026-12-02', claveFarmacia: 'Tomkinson' },
+
+  { fecha: '2026-12-03', claveFarmacia: 'De La Costa SCS' },
+  { fecha: '2026-12-03', claveFarmacia: 'Loureiro' },
+  { fecha: '2026-12-03', claveFarmacia: 'Mariotto' },
+  { fecha: '2026-12-03', claveFarmacia: 'Schinca' },
+
+  { fecha: '2026-12-04', claveFarmacia: 'Alesel SCS' },
+  { fecha: '2026-12-04', claveFarmacia: 'Añon' },
+  { fecha: '2026-12-04', claveFarmacia: 'Fogacci' },
+  { fecha: '2026-12-04', claveFarmacia: 'Zinga' },
+
+  { fecha: '2026-12-05', claveFarmacia: 'La merced' },
+  { fecha: '2026-12-05', claveFarmacia: 'Lioy' },
+  { fecha: '2026-12-05', claveFarmacia: 'Marmol' },
+  { fecha: '2026-12-05', claveFarmacia: 'Sambam' },
+
+  { fecha: '2026-12-06', claveFarmacia: 'Bigi' },
+  { fecha: '2026-12-06', claveFarmacia: 'Caminos' },
+  { fecha: '2026-12-06', claveFarmacia: 'Central Marmot' },
+  { fecha: '2026-12-06', claveFarmacia: 'El Fenix' },
+
+  // Semana 2
+  { fecha: '2026-12-07', claveFarmacia: 'Behring' },
+  { fecha: '2026-12-07', claveFarmacia: 'Científica Jr S.C.S' },
+  { fecha: '2026-12-07', claveFarmacia: 'Dankner' },
+  { fecha: '2026-12-07', claveFarmacia: 'F.D.L. Legua SCS' },
+  { fecha: '2026-12-07', claveFarmacia: 'San Isidro Lomas SCS' },
+
+  { fecha: '2026-12-08', claveFarmacia: 'Agarie' },
+  { fecha: '2026-12-08', claveFarmacia: 'Beccar' },
+  { fecha: '2026-12-08', claveFarmacia: 'Camsimm' },
+  { fecha: '2026-12-08', claveFarmacia: 'DyF' },
+
+  { fecha: '2026-12-09', claveFarmacia: 'Cargnoni' },
+  { fecha: '2026-12-09', claveFarmacia: 'Dibilio' },
+  { fecha: '2026-12-09', claveFarmacia: 'Juncal' },
+  { fecha: '2026-12-09', claveFarmacia: 'Modarelli' },
+  { fecha: '2026-12-09', claveFarmacia: 'Salazar' },
+
+  { fecha: '2026-12-10', claveFarmacia: 'Cardero' },
+  { fecha: '2026-12-10', claveFarmacia: 'Chiusano' },
+  { fecha: '2026-12-10', claveFarmacia: 'Gomez' },
+  { fecha: '2026-12-10', claveFarmacia: 'Sarratea' },
+
+  { fecha: '2026-12-11', claveFarmacia: 'Borzone' },
+  { fecha: '2026-12-11', claveFarmacia: 'Nueva Santa Rita' },
+  { fecha: '2026-12-11', claveFarmacia: 'Paladino' },
+  { fecha: '2026-12-11', claveFarmacia: 'Rolon' },
+
+  { fecha: '2026-12-12', claveFarmacia: 'La Paz SCS' },
+  { fecha: '2026-12-12', claveFarmacia: 'Mark scs' },
+  { fecha: '2026-12-12', claveFarmacia: 'Martinez' },
+  { fecha: '2026-12-12', claveFarmacia: 'San Antonio' },
+
+  { fecha: '2026-12-13', claveFarmacia: 'Catania' },
+  { fecha: '2026-12-13', claveFarmacia: 'Ishikawa' },
+  { fecha: '2026-12-13', claveFarmacia: 'Lagonegro' },
+
+  // Semana 3
+  { fecha: '2026-12-14', claveFarmacia: 'Brucoli' },
+  { fecha: '2026-12-14', claveFarmacia: 'Moreno Salinas' },
+  { fecha: '2026-12-14', claveFarmacia: 'Punta Chica' },
+  { fecha: '2026-12-14', claveFarmacia: 'Thames' },
+
+  { fecha: '2026-12-15', claveFarmacia: 'Asame' },
+  { fecha: '2026-12-15', claveFarmacia: 'Del Pueblo Beccar' },
+  { fecha: '2026-12-15', claveFarmacia: 'MFM' },
+  { fecha: '2026-12-15', claveFarmacia: 'Olsina' },
+
+  { fecha: '2026-12-16', claveFarmacia: 'Baz' },
+  { fecha: '2026-12-16', claveFarmacia: 'Iglesias' },
+  { fecha: '2026-12-16', claveFarmacia: 'Peatonal' },
+  { fecha: '2026-12-16', claveFarmacia: 'Podium' },
+
+  { fecha: '2026-12-17', claveFarmacia: 'Agnes' },
+  { fecha: '2026-12-17', claveFarmacia: 'Alfaro S.C.S.' },
+  { fecha: '2026-12-17', claveFarmacia: 'Rosendi' },
+  { fecha: '2026-12-17', claveFarmacia: 'Salvucci Valenti' },
+  { fecha: '2026-12-17', claveFarmacia: 'Thevenet' },
+
+  { fecha: '2026-12-18', claveFarmacia: 'Ader' },
+  { fecha: '2026-12-18', claveFarmacia: 'Aguirre' },
+  { fecha: '2026-12-18', claveFarmacia: 'Del Angel' },
+  { fecha: '2026-12-18', claveFarmacia: 'Molino' },
+  { fecha: '2026-12-18', claveFarmacia: 'Sznirer' },
+
+  { fecha: '2026-12-19', claveFarmacia: 'Irie' },
+  { fecha: '2026-12-19', claveFarmacia: 'Mariotto' },
+  { fecha: '2026-12-19', claveFarmacia: 'Schinca' },
+  { fecha: '2026-12-19', claveFarmacia: 'Tomkinson' },
+
+  { fecha: '2026-12-20', claveFarmacia: 'Alesel SCS' },
+  { fecha: '2026-12-20', claveFarmacia: 'De La Costa SCS' },
+  { fecha: '2026-12-20', claveFarmacia: 'Fogacci' },
+  { fecha: '2026-12-20', claveFarmacia: 'Loureiro' },
+
+  // Semana 4
+  { fecha: '2026-12-21', claveFarmacia: 'Añon' },
+  { fecha: '2026-12-21', claveFarmacia: 'Lioy' },
+  { fecha: '2026-12-21', claveFarmacia: 'Sambam' },
+  { fecha: '2026-12-21', claveFarmacia: 'Zinga' },
+
+  { fecha: '2026-12-22', claveFarmacia: 'Bigi' },
+  { fecha: '2026-12-22', claveFarmacia: 'Caminos' },
+  { fecha: '2026-12-22', claveFarmacia: 'La merced' },
+  { fecha: '2026-12-22', claveFarmacia: 'Marmol' },
+
+  { fecha: '2026-12-23', claveFarmacia: 'Central Marmot' },
+  { fecha: '2026-12-23', claveFarmacia: 'Científica Jr S.C.S' },
+  { fecha: '2026-12-23', claveFarmacia: 'Dankner' },
+  { fecha: '2026-12-23', claveFarmacia: 'El Fenix' },
+
+  { fecha: '2026-12-24', claveFarmacia: 'Behring' },
+  { fecha: '2026-12-24', claveFarmacia: 'Camsimm' },
+  { fecha: '2026-12-24', claveFarmacia: 'DyF' },
+  { fecha: '2026-12-24', claveFarmacia: 'F.D.L. Legua SCS' },
+  { fecha: '2026-12-24', claveFarmacia: 'San Isidro Lomas SCS' },
+
+  { fecha: '2026-12-25', claveFarmacia: 'Agarie' },
+  { fecha: '2026-12-25', claveFarmacia: 'Beccar' },
+  { fecha: '2026-12-25', claveFarmacia: 'Cargnoni' },
+  { fecha: '2026-12-25', claveFarmacia: 'Dibilio' },
+
+  { fecha: '2026-12-26', claveFarmacia: 'Chiusano' },
+  { fecha: '2026-12-26', claveFarmacia: 'Juncal' },
+  { fecha: '2026-12-26', claveFarmacia: 'Modarelli' },
+  { fecha: '2026-12-26', claveFarmacia: 'Salazar' },
+  { fecha: '2026-12-26', claveFarmacia: 'Sarratea' },
+
+  { fecha: '2026-12-27', claveFarmacia: 'Borzone' },
+  { fecha: '2026-12-27', claveFarmacia: 'Cardero' },
+  { fecha: '2026-12-27', claveFarmacia: 'Gomez' },
+  { fecha: '2026-12-27', claveFarmacia: 'Nueva Santa Rita' },
+
+  // Semana 5
+  { fecha: '2026-12-28', claveFarmacia: 'Paladino' },
+  { fecha: '2026-12-28', claveFarmacia: 'Rolon' },
+  { fecha: '2026-12-28', claveFarmacia: 'San Antonio' },
+
+  { fecha: '2026-12-29', claveFarmacia: 'Catania' },
+  { fecha: '2026-12-29', claveFarmacia: 'La Paz SCS' },
+  { fecha: '2026-12-29', claveFarmacia: 'Mark scs' },
+  { fecha: '2026-12-29', claveFarmacia: 'Martinez' },
+
+  { fecha: '2026-12-30', claveFarmacia: 'Ishikawa' },
+  { fecha: '2026-12-30', claveFarmacia: 'Lagonegro' },
+  { fecha: '2026-12-30', claveFarmacia: 'Moreno Salinas' },
+  { fecha: '2026-12-30', claveFarmacia: 'Thames' },
+
+  { fecha: '2026-12-31', claveFarmacia: 'Asame' },
+  { fecha: '2026-12-31', claveFarmacia: 'Brucoli' },
+  { fecha: '2026-12-31', claveFarmacia: 'MFM' },
+  { fecha: '2026-12-31', claveFarmacia: 'Punta Chica' },
 ];
 
 // ==========================================
